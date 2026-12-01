@@ -27,7 +27,8 @@ function getIndexCacheKey(config) {
  */
 export async function cacheVectorIndex(config, indexPath) {
     const vectorIndexCacheStore = await Actor.openKeyValueStore(VECTOR_INDEX_CACHE_STORE_NAME);
-    const packedVectorIndexStream = tar.c({}, [indexPath]);
+    // tar returns a minipass stream; the key-value store needs a Node.js Readable
+    const packedVectorIndexStream = Readable.from(tar.c({}, [indexPath]));
 
     await vectorIndexCacheStore.setValue(getIndexCacheKey(config), packedVectorIndexStream, {
         contentType: 'application/tar',
