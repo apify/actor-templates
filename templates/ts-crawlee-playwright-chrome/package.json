@@ -7,8 +7,8 @@
         "node": ">=22"
     },
     "dependencies": {
-        "apify": "^3.7.0",
-        "@crawlee/playwright": "^3.15.3",
+        "apify": "^4.0.0-rc.2",
+        "@crawlee/playwright": "^4.0.0-rc.3",
         "playwright": "1.64.1"
     },
     "devDependencies": {

@@ -16,7 +16,7 @@ describe('CheerioCrawler', () => {
 
         await crawler.run(['https://www.example.com']);
 
-        expect(crawler.stats.state.requestsFinished).toBeGreaterThanOrEqual(1);
+        expect(crawler.statistics.state.requestsSucceeded).toBeGreaterThanOrEqual(1);
 
         const { items } = await crawler.getData();
         expect(items.length).toBeGreaterThan(0);

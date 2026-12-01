@@ -7,8 +7,8 @@
         "node": ">=22"
     },
     "dependencies": {
-        "apify": "^3.7.0",
-        "@crawlee/puppeteer": "^3.15.3",
+        "apify": "^4.0.0-rc.2",
+        "@crawlee/puppeteer": "^4.0.0-rc.3",
         "puppeteer": "25.16.0"
     },
     "devDependencies": {
