@@ -1,0 +1,6 @@
+{
+  "denyGlobs": [
+    "dist/**",
+    "agent-bases/**"
+  ]
+}
