@@ -9,7 +9,7 @@
     "dependencies": {
         "apify": "^4.0.0-rc.2",
         "@crawlee/puppeteer": "^4.0.0-rc.3",
-        "puppeteer": "25.16.0"
+        "puppeteer": "25.19.0"
     },
     "devDependencies": {
         "@apify/eslint-config": "^2.0.0",
