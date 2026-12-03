@@ -7,7 +7,7 @@
         "node": ">=22"
     },
     "dependencies": {
-        "apify": "^3.7.0"
+        "apify": "^4.0.0"
     },
     "devDependencies": {
         "@apify/eslint-config": "^2.0.0",

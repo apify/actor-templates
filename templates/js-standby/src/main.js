@@ -24,4 +24,4 @@ const server = http.createServer((req, res) => {
 });
 
 // Listen on the port the platform routes requests to (ACTOR_WEB_SERVER_PORT)
-server.listen(Actor.config.get('containerPort'));
+server.listen(Actor.configuration.containerPort);

@@ -16,7 +16,7 @@ import { router } from './routes.js';
 // Initialize the Apify SDK
 await Actor.init();
 
-const { startUrls = ['https://apify.com'] } = (await Actor.getInput()) ?? {};
+const { startUrls = ['https://apify.com'] } = await Actor.getInput();
 
 // `checkAccess` flag ensures the proxy credentials are valid, but the check can take a few hundred milliseconds.
 // Disable it for short runs if you are sure your proxy configuration is correct

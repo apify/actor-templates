@@ -16,7 +16,7 @@ describe('PuppeteerCrawler', () => {
 
         await crawler.run(['https://apify.com']);
 
-        expect(crawler.stats.state.requestsFinished).toBeGreaterThanOrEqual(10);
+        expect(crawler.statistics.state.requestsSucceeded).toBeGreaterThanOrEqual(10);
 
         const { items } = await crawler.getData();
         expect(items.length).toBeGreaterThan(0);

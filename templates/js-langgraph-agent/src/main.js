@@ -19,7 +19,7 @@ await Actor.charge({ eventName: 'actor-start' });
 //    https://docs.apify.com/cli/docs/vars#set-up-environment-variables-in-apify-console for guidance
 //    on setting environment variables.
 const { OPENAI_API_KEY, APIFY_TOKEN } = process.env;
-const { query, modelName } = (await Actor.getInput()) ?? {};
+const { query, modelName } = await Actor.getInput();
 
 if (!OPENAI_API_KEY) {
     throw new Error('Please configure the OPENAI_API_KEY as environment variable.');

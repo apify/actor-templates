@@ -17,6 +17,10 @@ minimumReleaseAgeExclude:
     - 'apify'
     - 'crawlee'
     - 'got-scraping'
+    - 'fingerprint-generator'
+    - 'fingerprint-injector'
+    - 'generative-bayesian-network'
+    - 'header-generator'
 
 # Lets unknown build-requesting deps fall back to a warning instead of erroring
 # out, so a new build-requesting dev dep doesn't break the install before it
