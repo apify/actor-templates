@@ -56,11 +56,11 @@
         "typescript": "^6.0.3",
         "typescript-eslint": "^8.73.0"
     },
-    "packageManager": "pnpm@12.16.1",
+    "packageManager": "pnpm@12.25.1",
     "devEngines": {
         "packageManager": {
             "name": "pnpm",
-            "version": "12.16.1",
+            "version": "12.25.1",
             "onFail": "error"
         }
     }
