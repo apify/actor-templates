@@ -59,7 +59,7 @@ function spawnSync(command, args, options = {}) {
 //
 // cwd = tmpdir so the repo's devEngines.packageManager=pnpm doesn't block
 // npm with EBADDEVENGINES.
-const APIFY_SDK_JS_LATEST_VERSION = spawnSync(NPM_COMMAND, ['view', 'apify@rc', 'version'], {
+const APIFY_SDK_JS_LATEST_VERSION = spawnSync(NPM_COMMAND, ['view', 'apify', 'version'], {
     cwd: os.tmpdir(),
 })
     .stdout.toString()
@@ -160,7 +160,7 @@ const checkNodeTemplate = () => {
     // good. Strict equality against APIFY_SDK_JS_LATEST_VERSION would flake
     // because `npm view` (used to compute APIFY_SDK_JS_LATEST_VERSION) sees the
     // freshly-published patch sooner than `npm install` (used here) does.
-    const expectedRange = `^${semver.major(APIFY_SDK_JS_LATEST_VERSION)}.0.0-0`;
+    const expectedRange = `^${semver.major(APIFY_SDK_JS_LATEST_VERSION)}.0.0`;
     expect(semver.satisfies(apifyModulePackageJson.version, expectedRange)).toBe(true);
 };
 
