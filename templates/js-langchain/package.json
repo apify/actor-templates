@@ -15,7 +15,7 @@
         "apify-client": "^2.22.2",
         "hnswlib-node": "^3.0.0",
         "langchain": "^1.2.15",
-        "tar": "^7.0.0"
+        "tar": "^8.0.2"
     },
     "scripts": {
         "start": "node src/main.js",
