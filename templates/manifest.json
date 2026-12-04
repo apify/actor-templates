@@ -406,7 +406,6 @@
                 "memoryMbytes": 512,
                 "timeoutSecs": 3600
             },
-            "skipOptionalDeps": true,
             "showcaseFiles": ["src/main.js"],
             "useCases": ["STARTER", "WEB_SCRAPING"]
         },
@@ -439,7 +438,6 @@
                 "memoryMbytes": 512,
                 "timeoutSecs": 3600
             },
-            "skipOptionalDeps": true,
             "showcaseFiles": ["src/main.ts"],
             "useCases": ["STARTER", "WEB_SCRAPING"]
         },
@@ -504,7 +502,6 @@
                 "memoryMbytes": 2048,
                 "timeoutSecs": 3600
             },
-            "skipOptionalDeps": true,
             "showcaseFiles": ["src/main.js", "src/routes.js"],
             "useCases": ["WEB_SCRAPING"]
         },

@@ -11,7 +11,7 @@ import { router } from './routes.js';
 await Actor.init();
 
 // Structure of input is defined in input_schema.json
-const { startUrls = ['https://apify.com'], maxRequestsPerCrawl = 100 } = (await Actor.getInput()) ?? {};
+const { startUrls = ['https://apify.com'], maxRequestsPerCrawl = 100 } = await Actor.getInput();
 
 // Proxy configuration to rotate IP addresses and prevent blocking (https://docs.apify.com/platform/proxy)
 // `checkAccess` flag ensures the proxy credentials are valid, but the check can take a few hundred milliseconds.

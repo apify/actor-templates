@@ -17,8 +17,8 @@ import { globby } from 'globby';
 // The init() call configures the Actor to correctly work with the Apify-provided environment - mainly the storage infrastructure. It is necessary that every Actor performs an init() call.
 await Actor.init();
 
-// Define the configuration to start the cypress test with - get it from the input of the Actor or use a default config.
-const input = (await Actor.getInput()) || { baseUrl: 'https://apify.com', video: true };
+// Define the configuration to start the cypress test with - get it from the input of the Actor.
+const input = await Actor.getInput();
 log.info(`Running tests with following input: ${JSON.stringify(input)}`);
 
 // Helper function to run tests from specific test file with given configuration from INPUT.json
@@ -46,7 +46,7 @@ for (const test of tests) {
         const kvsKeyName = baseName.replaceAll('.', '-');
         // Saves video to Key-value store under kvsKeyName (read more at https://docs.apify.com/sdk/js/reference/class/KeyValueStore#setValue)
         await kvs.setValue(kvsKeyName, fs.readFileSync(file), { contentType: 'video/mp4' });
-        keyValueStoreLink = kvs.getPublicUrl(kvsKeyName);
+        keyValueStoreLink = await kvs.getPublicUrl(kvsKeyName);
     }
 
     // Transform the test results

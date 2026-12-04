@@ -38,9 +38,9 @@
         "@apify/eslint-config": "^2.0.6",
         "@apify/tsconfig": "0.2.0",
         "@types/jest": "^30.0.0",
-        "apify": "^3.8.0",
+        "apify": "^4.0.0",
         "apify-cli": "latest",
-        "crawlee": "^3.18.2",
+        "crawlee": "^4.0.0",
         "eslint": "^9.39.5",
         "eslint-config-prettier": "^10.1.8",
         "eslint-plugin-jest": "^28.14.0",
@@ -49,18 +49,18 @@
         "jest": "^30.5.2",
         "json5": "^2.2.3",
         "mustache": "^4.2.0",
-        "playwright": "1.64.1",
+        "playwright": "1.65.1",
         "prettier": "^3.10.1",
-        "puppeteer": "25.16.0",
+        "puppeteer": "25.19.0",
         "semver": "^7.8.6",
         "typescript": "^6.0.3",
         "typescript-eslint": "^8.73.0"
     },
-    "packageManager": "pnpm@12.16.1",
+    "packageManager": "pnpm@12.25.1",
     "devEngines": {
         "packageManager": {
             "name": "pnpm",
-            "version": "12.16.1",
+            "version": "12.25.1",
             "onFail": "error"
         }
     }

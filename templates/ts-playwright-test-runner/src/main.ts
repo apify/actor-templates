@@ -3,7 +3,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { Actor, log } from 'apify';
-import type { Dictionary } from 'apify-client';
 
 import { collectAttachmentPaths, transformToTabular } from './transform.js';
 
@@ -105,7 +104,7 @@ function updateConfig(args: {
 }
 
 await Actor.init();
-const input = ((await Actor.getInput()) ?? {}) as Dictionary;
+const input = await Actor.getInput<Parameters<typeof updateConfig>[0]>();
 
 ensureFolder(getResultDir());
 updateConfig(input);
@@ -123,14 +122,14 @@ const attachmentLinks = await Promise.all(
     attachmentPaths.map(async (x) => {
         const attachment = fs.readFileSync(x.path);
         await kvs.setValue(x.key, attachment, { contentType: x.type ?? 'application/octet' });
-        return { ...x, url: kvs.getPublicUrl(x.key) };
+        return { ...x, url: await kvs.getPublicUrl(x.key) };
     }),
 );
 
 await Actor.pushData(transformToTabular(jsonReport, attachmentLinks));
 
-const reportURL = kvs.getPublicUrl('report');
+const reportURL = await kvs.getPublicUrl('report');
 log.info('The test run has finished! The report is available in the Output tab or at the link below:');
-log.info(reportURL);
+log.info(reportURL ?? 'Report URL is not available.');
 
 await Actor.exit();

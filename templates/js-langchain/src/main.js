@@ -33,7 +33,7 @@ const {
     forceRecrawl = false, // Enforce a re-crawl of website content and re-creation of the vector index.
     query = 'What is Wikipedia?',
     openAIApiKey = OPENAI_API_KEY, // This is a fallback to the OPENAI_API_KEY environment variable when value is not present in the input.
-} = (await Actor.getInput()) || {};
+} = await Actor.getInput();
 
 // Local directory where the vector index will be stored.
 const VECTOR_INDEX_PATH = './vector_index';

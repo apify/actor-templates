@@ -1,4 +1,4 @@
-FROM apify/actor-node-playwright:24-1.64.1
+FROM apify/actor-node-playwright:24-1.65.1
 
 COPY --chown=myuser:myuser package*.json Dockerfile ./
 
@@ -10,7 +10,7 @@ RUN node check-playwright-version.mjs
 # keep the image small. Avoid logging too much and print the dependency
 # tree for debugging
 RUN npm --quiet set progress=false \
-    && if [ -f package-lock.json ]; then npm ci --omit=dev --omit=optional; else npm install --omit=dev --omit=optional; fi \
+    && if [ -f package-lock.json ]; then npm ci --omit=dev; else npm install --omit=dev; fi \
     && echo "Installed NPM packages:" \
     && (npm list --omit=dev --all || true) \
     && echo "Node.js version:" \

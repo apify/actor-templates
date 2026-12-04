@@ -32,12 +32,12 @@ jobs:
         uses: actions/checkout@v7.0.1
 
       - name: Setup Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: ${{ matrix.node-version }}
 
       - name: Install pnpm and dependencies
-        uses: apify/actions/pnpm-install@v1.6.2
+        uses: apify/actions/pnpm-install@v1.10.0
 
       - name: Test LLM AI Node.js templates
         run: pnpm run test-llm-ai-node-templates
