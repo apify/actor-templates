@@ -35,6 +35,10 @@ jobs:
     environment:
       name: automation
       deployment: false
+    permissions:
+      contents: read
+      # For the Open Source Release Bot token.
+      id-token: write
 
     steps:
       - name: Sanitize base image
@@ -43,10 +47,20 @@ jobs:
           echo "BRANCH_NAME=$(echo '${{ env.RAW_BRANCH_NAME }}' | sed 's/,/_/g')" >> $GITHUB_OUTPUT
           echo "BASE_IMAGE_FORMATTED=$(echo '${{ env.BASE_IMAGE_RAW }}' | sed 's/,/, /g')" >> $GITHUB_OUTPUT
 
+      # Pushes the update branch, and opens the pull request and enables its auto-merge.
+      - name: Get Open Source Release Bot token
+        id: app-token
+        uses: apify/actions/get-github-app-token@v1.15.0
+        with:
+          app: apify-open-source-release-bot
+          permissions: |
+            contents: write
+            pull_requests: write
+
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
         with:
-          token: ${{ secrets.APIFY_SERVICE_ACCOUNT_GITHUB_TOKEN }}
+          token: ${{ steps.app-token.outputs.token }}
           fetch-depth: 0
 
       - name: Setup Node.js
@@ -76,7 +90,7 @@ jobs:
       - name: Reset existing branch
         if: steps.stage.outputs.has-changes == 'true'
         env:
-          GH_TOKEN: ${{ secrets.APIFY_SERVICE_ACCOUNT_GITHUB_TOKEN }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           BRANCH="${{ steps.branch-name.outputs.BRANCH_NAME }}"
 
@@ -100,13 +114,13 @@ jobs:
         uses: apify/actions/signed-commit@v1.10.0
         with:
           message: 'chore: Update templates for base image: ${{ env.BASE_IMAGE_RAW }}'
-          github-token: ${{ secrets.APIFY_SERVICE_ACCOUNT_GITHUB_TOKEN }}
+          github-token: ${{ steps.app-token.outputs.token }}
           branch: ${{ steps.branch-name.outputs.BRANCH_NAME }}
           create-branch: 'true'
 
       - name: Create or update Pull Request
         env:
-          GH_TOKEN: ${{ secrets.APIFY_SERVICE_ACCOUNT_GITHUB_TOKEN }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
         if: steps.commit-and-push.outputs.committed == 'true'
         run: |
           BRANCH="${{ steps.branch-name.outputs.BRANCH_NAME }}"
