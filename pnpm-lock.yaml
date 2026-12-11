@@ -262,10 +262,6 @@ packages:
   '@apify/consts@2.58.1':
     resolution: {integrity: sha512-pKnoPincN2eqiSANmX2u19FihJATX3f1ucMhxss7t2epUmB/UhSjGM7G4immjC7Q/CXrNmbETBbOGmR0/EH4/Q==}
 
-  '@apify/consts@3.1.0':
-    resolution: {integrity: sha512-v9grc89Juh34cuQp0N6GOt1Jls5gQYGaVcNgPpSwAxWm3iBpKgvOP/ORG5IyqKGh0sEOpFHcm7qIaTf8tslWVw==}
-    engines: {node: '>=22'}
-
   '@apify/consts@3.3.1':
     resolution: {integrity: sha512-JZ7brwhtV7P197Z1y522oDeKe0/RBlKiYxTfSI8wiY8RvCYFj3tK63EsMQQAkQpGCq7wUZwGCx+zk0EBVJ6fXA==}
     engines: {node: '>=22'}
@@ -303,20 +299,12 @@ packages:
     resolution: {integrity: sha512-DHLyyVqlFwBsotVTKKx1wB8vXKdrVj5s+AJE0lqTmbiWyT1IBJJPZaIyonHBY6w5sYEfzgcc1f4D4rmG8g91vg==}
     engines: {node: '>=22'}
 
-  '@apify/input_secrets@2.0.9':
-    resolution: {integrity: sha512-1nuiyIJBLGwemByRpgaok/ONxfYXcMjx9Kr8ncdEdrb7DPbMpCHUteeobaPo5UFxgf2MLe3UnJmDIZYUqvAHWw==}
-    engines: {node: '>=22'}
-
   '@apify/json_schemas@1.0.2':
     resolution: {integrity: sha512-Li6959rrEnFfBE/p+ExkFH5TaK0RESe02SWn1j5xfDDuHRCrEsUdW9ynVWDCXcyl9Ge+1B7MgdljXudmjcahKw==}
     engines: {node: '>=22'}
 
   '@apify/log@2.5.54':
     resolution: {integrity: sha512-EZRHrKCWnet0+6WaTx14Mpjxrn/PRudmRk6/N1dCTz+jtHN+Pbdvw5FFtIrCUngPhm4+bdI+kKVYUBmvTwrjvg==}
-
-  '@apify/log@3.1.0':
-    resolution: {integrity: sha512-oqJXprGW9w7bSYoX7dpNoWVhxSovSu6cTgcwxBkamQTg2pLgOYMGxau4I9WbiISdHH0XMLkrXE3NSmTpA1fvYg==}
-    engines: {node: '>=22'}
 
   '@apify/log@3.1.3':
     resolution: {integrity: sha512-erDOPYA8kZL4PfTMs9m5HAiQCyRNKFNHed5Mn/ZCAhEbZPuENEfMHqYnvN+vKY650WB6HcDxpKB77sVeEf31iw==}
@@ -335,10 +323,6 @@ packages:
 
   '@apify/utilities@2.35.11':
     resolution: {integrity: sha512-od9Axa/+OSZB5JO8aljAnN7lS8vDb5KqUEAkUiZZh95K5xIrC0GzN45DNcK8oItnJ3QT/oqtHdaa22TipinDvQ==}
-
-  '@apify/utilities@3.2.1':
-    resolution: {integrity: sha512-QtXY26RmEdnSw75otn8wM9zvF0vEzxnmAHExt8dMKt1lLg5OgbK1rX54myyn1M/GetTCFZDqXVH5ZL9ejxOm6Q==}
-    engines: {node: '>=22'}
 
   '@apify/utilities@3.2.4':
     resolution: {integrity: sha512-yR0+2CADtLJNVKlAUnybStEjaCWjyZAicJcnrurJMPfExyZPcAF+P83qTMfJj4ultEYGA5UfC2CPKRRZk2fjsA==}
@@ -1908,8 +1892,8 @@ packages:
     resolution: {integrity: sha512-IBWsY8xznyQrcHn8h4bC8/4ErNke5elzgG8GcqF4RFPw6aHkWWRc7Tgw6upjaTX/CT/yQgqYENkxYsTYN+hW2g==}
     engines: {node: '>=18'}
 
-  cross-spawn@7.0.6:
-    resolution: {integrity: sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==}
+  cross-spawn@7.1.2:
+    resolution: {integrity: sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==}
     engines: {node: '>= 8'}
 
   css-select@5.2.2:
@@ -4108,15 +4092,13 @@ snapshots:
 
   '@apify/actor-memory-expression@1.0.3':
     dependencies:
-      '@apify/consts': 3.1.0
-      '@apify/log': 3.1.0
+      '@apify/consts': 3.3.1
+      '@apify/log': 3.1.3
       mathjs: 15.2.0
 
   '@apify/actor-templates@0.1.5': {}
 
   '@apify/consts@2.58.1': {}
-
-  '@apify/consts@3.1.0': {}
 
   '@apify/consts@3.3.1': {}
 
@@ -4139,8 +4121,8 @@ snapshots:
 
   '@apify/input_schema@4.0.9(ajv@8.20.0)':
     dependencies:
-      '@apify/consts': 3.1.0
-      '@apify/input_secrets': 2.0.9
+      '@apify/consts': 3.3.1
+      '@apify/input_secrets': 2.0.14
       '@apify/json_schemas': 1.0.2
       acorn-loose: 8.5.2
       ajv: 8.20.0
@@ -4153,26 +4135,14 @@ snapshots:
       '@apify/validations': 1.1.4
       zod: 4.6.7
 
-  '@apify/input_secrets@2.0.9':
-    dependencies:
-      '@apify/log': 3.1.0
-      '@apify/utilities': 3.2.1
-      '@apify/validations': 1.1.4
-      zod: 4.6.7
-
   '@apify/json_schemas@1.0.2':
     dependencies:
-      '@apify/consts': 3.1.0
+      '@apify/consts': 3.3.1
       ajv: 8.20.0
 
   '@apify/log@2.5.54':
     dependencies:
       '@apify/consts': 2.58.1
-      ansi-colors: 4.1.3
-
-  '@apify/log@3.1.0':
-    dependencies:
-      '@apify/consts': 3.1.0
       ansi-colors: 4.1.3
 
   '@apify/log@3.1.3':
@@ -4192,11 +4162,6 @@ snapshots:
     dependencies:
       '@apify/consts': 2.58.1
       '@apify/log': 2.5.54
-
-  '@apify/utilities@3.2.1':
-    dependencies:
-      '@apify/consts': 3.1.0
-      '@apify/log': 3.1.0
 
   '@apify/utilities@3.2.4':
     dependencies:
@@ -5548,10 +5513,10 @@ snapshots:
     dependencies:
       '@apify/actor-memory-expression': 1.0.3
       '@apify/actor-templates': 0.1.5
-      '@apify/consts': 3.1.0
+      '@apify/consts': 3.3.1
       '@apify/input_schema': 4.0.9(ajv@8.20.0)
       '@apify/json_schemas': 1.0.2
-      '@apify/utilities': 3.2.1
+      '@apify/utilities': 3.2.4
       '@crawlee/memory-storage': 3.18.2
       '@inquirer/checkbox': 5.3.1(@types/node@26.6.6)
       '@inquirer/core': 12.1.1(@types/node@26.6.6)
@@ -6041,7 +6006,7 @@ snapshots:
       crc-32: 1.2.2
       readable-stream: 4.8.0
 
-  cross-spawn@7.0.6:
+  cross-spawn@7.1.2:
     dependencies:
       path-key: 3.1.1
       shebang-command: 2.0.0
@@ -6399,7 +6364,7 @@ snapshots:
       '@types/estree': 1.0.10
       ajv: 6.15.0
       chalk: 4.1.2
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       debug: 4.4.3(supports-color@8.1.1)
       escape-string-regexp: 4.0.0
       eslint-scope: 8.4.0
@@ -6469,7 +6434,7 @@ snapshots:
 
   execa@5.1.1:
     dependencies:
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       get-stream: 6.0.1
       human-signals: 2.1.0
       is-stream: 2.0.1
@@ -6592,7 +6557,7 @@ snapshots:
 
   foreground-child@3.3.1:
     dependencies:
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       signal-exit: 4.1.0
 
   form-data@4.0.6:
