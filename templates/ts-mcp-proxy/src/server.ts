@@ -16,6 +16,7 @@ import type { Request, Response } from 'express';
 import express from 'express';
 
 import { chargeMessageRequest } from './billing.js';
+import { describeError } from './errors.js';
 import { getMcpServer as getMCPServerWithCommand } from './mcp.js';
 
 let getMcpServer: null | (() => Promise<McpServer>) = null;
@@ -72,7 +73,7 @@ async function mcpPostHandler(req: Request, res: Response) {
             transport.onmessage = (message) => {
                 chargeMessageRequest(message as { method: string }).catch((error) => {
                     log.error('Error charging for message request:', {
-                        error,
+                        error: describeError(error),
                         sessionId: transport.sessionId || null,
                     });
                 });
@@ -114,7 +115,7 @@ async function mcpPostHandler(req: Request, res: Response) {
         await transport.handleRequest(req, res, req.body);
     } catch (error) {
         log.error('Error handling MCP request:', {
-            error,
+            error: describeError(error),
             sessionId: sessionId || null,
         });
         if (!res.headersSent) {
@@ -177,7 +178,7 @@ async function mcpDeleteHandler(req: Request, res: Response) {
         await transport.handleRequest(req, res);
     } catch (error) {
         log.error('Error handling session termination:', {
-            error,
+            error: describeError(error),
         });
         if (!res.headersSent) {
             res.status(500).send('Error processing session termination');
@@ -191,14 +192,14 @@ async function mcpDeleteHandler(req: Request, res: Response) {
  * - Registers all HTTP endpoints.
  * - Handles graceful shutdown and resource cleanup.
  */
-export async function startServer(options: { serverPort: number; command: string[] }) {
+export async function startServer(options: { serverPort: number; command: string[]; env?: Record<string, string> }) {
     log.info('Starting MCP HTTP Server', {
         serverPort: options.serverPort,
         executable: options.command[0],
     });
-    const { serverPort, command } = options;
+    const { serverPort, command, env } = options;
     // Initialize the MCP client
-    getMcpServer = async () => getMCPServerWithCommand(command);
+    getMcpServer = async () => getMCPServerWithCommand(command, { env });
 
     const app = express();
 
@@ -249,7 +250,7 @@ export async function startServer(options: { serverPort: number; command: string
                 delete transports[sessionId];
             } catch (error) {
                 log.error(`Error closing transport for session ${sessionId}:`, {
-                    error,
+                    error: describeError(error),
                 });
             }
         }

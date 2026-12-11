@@ -21,6 +21,10 @@ import { startServer } from './server.js';
 // TODO: Do not forget to install the MCP server in package.json (using `npm install ...`)
 const MCP_COMMAND = ['npx', '@modelcontextprotocol/server-everything'];
 
+// Environment variables for the MCP server process. The process does not get the Actor's environment variables,
+// so list the ones it needs here. Pass secrets this way, not in MCP_COMMAND.
+const MCP_ENV: Record<string, string> = {};
+
 // Check if the Actor is running in standby mode
 const STANDBY_MODE = process.env.APIFY_META_ORIGIN === 'STANDBY';
 const SERVER_PORT = parseInt(process.env.ACTOR_WEB_SERVER_PORT || '3001', 10);
@@ -42,4 +46,5 @@ if (!STANDBY_MODE) {
 await startServer({
     serverPort: SERVER_PORT,
     command: MCP_COMMAND,
+    env: MCP_ENV,
 });
