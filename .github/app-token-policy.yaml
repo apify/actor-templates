@@ -3,101 +3,101 @@
 # apify-open-source-release-bot has no organization permissions, but every rule still lists explicit `permissions`.
 version: 1
 apps:
-  apify-open-source-release-bot:
-    # Commits the rebuilt template archives to master.
-    - workflow: .github/workflows/build_archives.yaml
-      refs:
-        - refs/heads/master
-      environments:
-        - automation
-      events:
-        - push
-      permissions:
-        contents: write
+    apify-open-source-release-bot:
+        # Commits the rebuilt template archives to master.
+        - workflow: .github/workflows/build_archives.yaml
+          refs:
+              - refs/heads/master
+          environments:
+              - automation
+          events:
+              - push
+          permissions:
+              contents: write
 
-    # Pushes a branch with the templates updated to a new base image, opens its pull request and enables auto-merge.
-    - workflow: .github/workflows/update-templates.yml
-      refs:
-        - refs/heads/master
-      environments:
-        - automation
-      events:
-        - workflow_dispatch
-        - repository_dispatch
-      permissions:
-        contents: write
-        pull_requests: write
+        # Pushes a branch with the templates updated to a new base image, opens its pull request and enables auto-merge.
+        - workflow: .github/workflows/update-templates.yml
+          refs:
+              - refs/heads/master
+          environments:
+              - automation
+          events:
+              - workflow_dispatch
+              - repository_dispatch
+          permissions:
+              contents: write
+              pull_requests: write
 
-    # apify-actor-docker's image workflows start update-templates.yml here (repository_dispatch `update-templates`).
-    - repository: apify/apify-actor-docker
-      workflow: .github/workflows/release-node.yaml
-      refs:
-        - refs/heads/master
-      environments:
-        - automation
-      events:
-        - workflow_dispatch
-        - repository_dispatch
-        - schedule
-      permissions:
-        contents: write
-    - repository: apify/apify-actor-docker
-      workflow: .github/workflows/release-node-playwright.yaml
-      refs:
-        - refs/heads/master
-      environments:
-        - automation
-      events:
-        - workflow_dispatch
-        - repository_dispatch
-        - schedule
-      permissions:
-        contents: write
-    - repository: apify/apify-actor-docker
-      workflow: .github/workflows/release-node-puppeteer.yaml
-      refs:
-        - refs/heads/master
-      environments:
-        - automation
-      events:
-        - workflow_dispatch
-        - repository_dispatch
-        - schedule
-      permissions:
-        contents: write
-    - repository: apify/apify-actor-docker
-      workflow: .github/workflows/release-python.yaml
-      refs:
-        - refs/heads/master
-      environments:
-        - automation
-      events:
-        - workflow_dispatch
-        - repository_dispatch
-        - schedule
-      permissions:
-        contents: write
-    - repository: apify/apify-actor-docker
-      workflow: .github/workflows/release-python-playwright.yaml
-      refs:
-        - refs/heads/master
-      environments:
-        - automation
-      events:
-        - workflow_dispatch
-        - repository_dispatch
-        - schedule
-      permissions:
-        contents: write
-    - repository: apify/apify-actor-docker
-      workflow: .github/workflows/release-python-selenium.yaml
-      refs:
-        - refs/heads/master
-      environments:
-        - automation
-      events:
-        - workflow_dispatch
-        - repository_dispatch
-        - schedule
-      permissions:
-        contents: write
+        # apify-actor-docker's image workflows start update-templates.yml here (repository_dispatch `update-templates`).
+        - repository: apify/apify-actor-docker
+          workflow: .github/workflows/release-node.yaml
+          refs:
+              - refs/heads/master
+          environments:
+              - automation
+          events:
+              - workflow_dispatch
+              - repository_dispatch
+              - schedule
+          permissions:
+              contents: write
+        - repository: apify/apify-actor-docker
+          workflow: .github/workflows/release-node-playwright.yaml
+          refs:
+              - refs/heads/master
+          environments:
+              - automation
+          events:
+              - workflow_dispatch
+              - repository_dispatch
+              - schedule
+          permissions:
+              contents: write
+        - repository: apify/apify-actor-docker
+          workflow: .github/workflows/release-node-puppeteer.yaml
+          refs:
+              - refs/heads/master
+          environments:
+              - automation
+          events:
+              - workflow_dispatch
+              - repository_dispatch
+              - schedule
+          permissions:
+              contents: write
+        - repository: apify/apify-actor-docker
+          workflow: .github/workflows/release-python.yaml
+          refs:
+              - refs/heads/master
+          environments:
+              - automation
+          events:
+              - workflow_dispatch
+              - repository_dispatch
+              - schedule
+          permissions:
+              contents: write
+        - repository: apify/apify-actor-docker
+          workflow: .github/workflows/release-python-playwright.yaml
+          refs:
+              - refs/heads/master
+          environments:
+              - automation
+          events:
+              - workflow_dispatch
+              - repository_dispatch
+              - schedule
+          permissions:
+              contents: write
+        - repository: apify/apify-actor-docker
+          workflow: .github/workflows/release-python-selenium.yaml
+          refs:
+              - refs/heads/master
+          environments:
+              - automation
+          events:
+              - workflow_dispatch
+              - repository_dispatch
+              - schedule
+          permissions:
+              contents: write
