@@ -9,7 +9,7 @@
     "dependencies": {
         "apify": "^4.0.0",
         "@crawlee/playwright": "^4.0.0",
-        "playwright": "1.65.1"
+        "playwright": "1.65.2"
     },
     "devDependencies": {
         "@apify/eslint-config": "^2.0.0",
