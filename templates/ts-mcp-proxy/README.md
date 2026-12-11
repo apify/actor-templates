@@ -17,7 +17,7 @@ const MCP_COMMAND = [
 ];
 ```
 
-Alternatively, you can use the [`mcp-remote`](https://www.npmjs.com/package/mcp-remote) tool to turn a remote MCP server into an Actor. For example, to connect to a remote server with authentication, read the token from a [secret environment variable](https://docs.apify.com/platform/actors/development/programming-interface/environment-variables#custom-environment-variables) instead of writing it into the code:
+Alternatively, you can use the [`mcp-remote`](https://www.npmjs.com/package/mcp-remote) tool to turn a remote MCP server into an Actor. For example, to connect to a remote server with authentication, store the token in a [secret environment variable](https://docs.apify.com/platform/actors/development/programming-interface/environment-variables#custom-environment-variables) of the Actor and pass it to the MCP server process in `MCP_ENV`. The command only names the variable, and `mcp-remote` fills in its value:
 
 ```
 const MCP_COMMAND = [
@@ -25,9 +25,17 @@ const MCP_COMMAND = [
     'mcp-remote',
     'https://mcp.apify.com',
     '--header',
-    `Authorization: Bearer ${process.env.UPSTREAM_MCP_TOKEN}`,
+    // Regular quotes, not a template literal: mcp-remote replaces ${UPSTREAM_MCP_TOKEN} itself.
+    // eslint-disable-next-line no-template-curly-in-string
+    'Authorization: Bearer ${UPSTREAM_MCP_TOKEN}',
 ];
+
+const MCP_ENV = {
+    UPSTREAM_MCP_TOKEN: process.env.UPSTREAM_MCP_TOKEN ?? '',
+};
 ```
+
+The MCP server process gets only the environment variables listed in `MCP_ENV`, plus a few basic ones such as `PATH`.
 
 Feel free to configure billing logic in `.actor/pay_per_event.json` and `src/billing.ts`.
 
