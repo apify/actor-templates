@@ -1,4 +1,4 @@
-FROM cypress/browsers:node-26.13.1-chrome-158.0.8127.88-1-ff-161.0-edge-158.0.4370.33-1
+FROM cypress/browsers:node-26.15.0-chrome-158.0.8127.107-1-ff-162.0-edge-158.0.4370.61-1
 # cypress image entrypoint runs the tests right away
 # we want to run our own CMD
 ENTRYPOINT [""]
