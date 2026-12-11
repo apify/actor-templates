@@ -42,19 +42,19 @@
         "apify-cli": "latest",
         "crawlee": "^4.0.0",
         "eslint": "^9.39.5",
-        "eslint-config-prettier": "^10.1.8",
+        "eslint-config-prettier": "^10.2.0",
         "eslint-plugin-jest": "^28.14.0",
-        "globals": "^17.14.0",
+        "globals": "^17.15.0",
         "globby": "^16.2.4",
         "jest": "^30.5.2",
         "json5": "^2.2.3",
         "mustache": "^4.2.0",
         "playwright": "1.65.1",
-        "prettier": "^3.10.1",
+        "prettier": "^3.10.2",
         "puppeteer": "25.19.0",
         "semver": "^7.8.6",
         "typescript": "^6.0.3",
-        "typescript-eslint": "^8.73.0"
+        "typescript-eslint": "^8.75.0"
     },
     "packageManager": "pnpm@12.25.1",
     "devEngines": {
