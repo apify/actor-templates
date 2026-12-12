@@ -10,7 +10,7 @@
         "apify": "^4.0.0",
         "camoufox-js": "^0.13.0",
         "@crawlee/playwright": "^4.0.0",
-        "playwright": "1.62.1"
+        "playwright": "1.66.0"
     },
     "devDependencies": {
         "@apify/eslint-config": "^2.0.0",
