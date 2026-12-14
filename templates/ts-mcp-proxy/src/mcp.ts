@@ -15,6 +15,8 @@ import {
 } from '@modelcontextprotocol/sdk/types.js';
 import { log } from 'apify';
 
+import { describeError } from './errors.js';
+
 /**
  * Creates and configures an MCP server instance.
  *
@@ -24,13 +26,14 @@ import { log } from 'apify';
  * - Handles server shutdown and proxy client cleanup.
  *
  * @param command - The command to start the MCP proxy process.
- * @param options - Optional configuration (e.g., request timeout).
+ * @param options - Optional configuration (e.g., request timeout, environment variables of the MCP proxy process).
  * @returns A Promise that resolves to a configured McpServer instance.
  */
 export async function getMcpServer(
     command: string[],
     options?: {
         timeout?: number;
+        env?: Record<string, string>;
     },
 ): Promise<McpServer> {
     // Create the MCP server instance
@@ -50,7 +53,7 @@ export async function getMcpServer(
     });
 
     // Spawn MCP proxy client for the stdio MCP server
-    const proxyClient = await getMcpProxyClient(command);
+    const proxyClient = await getMcpProxyClient(command, options?.env);
 
     // Register request handlers for all client requests
     for (const schema of ClientRequestSchema.options) {
@@ -117,7 +120,7 @@ export async function getMcpServer(
         log.info('MCP Server is closing, shutting down the proxy client');
         proxyClient.close().catch((error) => {
             log.error('Error closing MCP Proxy Client', {
-                error,
+                error: describeError(error),
             });
         });
     };
@@ -133,9 +136,10 @@ export async function getMcpServer(
  * It connects the client to the transport and returns the connected client.
  *
  * @param command - The command to start the MCP proxy process (e.g., 'node server.js').
+ * @param env - Environment variables for the process, on top of the few it gets by default (such as `PATH`).
  * @returns A Promise that resolves to a connected Client instance.
  */
-export async function getMcpProxyClient(command: string[]): Promise<Client> {
+export async function getMcpProxyClient(command: string[], env?: Record<string, string>): Promise<Client> {
     log.info('Starting MCP Proxy Client', {
         executable: command[0],
     });
@@ -143,6 +147,7 @@ export async function getMcpProxyClient(command: string[]): Promise<Client> {
     const transport = new StdioClientTransport({
         command: command[0],
         args: command.slice(1),
+        env,
     });
 
     // Create the MCP proxy client instance
