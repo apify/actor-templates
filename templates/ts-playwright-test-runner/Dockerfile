@@ -1,4 +1,4 @@
-FROM apify/actor-node-playwright:24-1.65.1
+FROM apify/actor-node-playwright:24-1.66.0
 
 COPY --chown=myuser:myuser package*.json Dockerfile ./
 
