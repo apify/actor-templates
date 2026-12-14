@@ -13,11 +13,24 @@ jobs:
     environment:
       name: automation
       deployment: false
+    permissions:
+      contents: read
+      # For the Open Source Release Bot token.
+      id-token: write
     steps:
+      # Commits the updated template archives to master.
+      - name: Get Open Source Release Bot token
+        id: app-token
+        uses: apify/actions/get-github-app-token@v1.15.0
+        with:
+          app: apify-open-source-release-bot
+          permissions: |
+            contents: write
+
       - name: Checkout repo
         uses: actions/checkout@v7.0.1
         with:
-          token: ${{ secrets.APIFY_SERVICE_ACCOUNT_GITHUB_TOKEN }}
+          token: ${{ steps.app-token.outputs.token }}
 
       - name: Setup Node.js
         uses: actions/setup-node@v7.2.0
@@ -36,4 +49,4 @@ jobs:
         with:
           message: 'chore: Update template archives [skip ci]'
           add: 'dist/* templates/*'
-          github-token: ${{ secrets.APIFY_SERVICE_ACCOUNT_GITHUB_TOKEN }}
+          github-token: ${{ steps.app-token.outputs.token }}
