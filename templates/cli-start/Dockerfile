@@ -1,9 +1,9 @@
 # mise (https://mise.jdx.dev) installs the tools listed in mise.toml.
 # The image is pinned by digest; Renovate updates the tag and digest together.
-FROM jdxcode/mise:2026.12.0@sha256:ba22384217d0fd1272aa780aa2b227fb5d08478b1cdf3e9bc4a6558cd4fc3263 AS mise
+FROM jdxcode/mise:2026.12.11@sha256:53d2c010d0adade3ffe053b1260c06e2718b151a8a36aacf3c1c85d46210d515 AS mise
 
 # Specify the base Docker image. Any image works; Apify CLI and the other tools come from mise.toml.
-FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
 
 # Install system dependencies
 # libstdc++ and libgcc are needed by the standalone Apify CLI binary

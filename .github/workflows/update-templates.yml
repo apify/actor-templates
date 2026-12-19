@@ -50,7 +50,7 @@ jobs:
       # Pushes the update branch, and opens the pull request and enables its auto-merge.
       - name: Get Open Source Release Bot token
         id: app-token
-        uses: apify/actions/get-github-app-token@v1.15.0
+        uses: apify/actions/get-github-app-token@v1.17.0
         with:
           app: apify-open-source-release-bot
           permissions: |
@@ -69,7 +69,7 @@ jobs:
           node-version: 24
 
       - name: Install pnpm and dependencies
-        uses: apify/actions/pnpm-install@v1.10.0
+        uses: apify/actions/pnpm-install@v1.17.0
 
       - name: Run update script
         env:
@@ -111,7 +111,7 @@ jobs:
       - name: Commit and push changes
         id: commit-and-push
         if: steps.stage.outputs.has-changes == 'true'
-        uses: apify/actions/signed-commit@v1.10.0
+        uses: apify/actions/signed-commit@v1.17.0
         with:
           message: 'chore: Update templates for base image: ${{ env.BASE_IMAGE_RAW }}'
           github-token: ${{ steps.app-token.outputs.token }}
