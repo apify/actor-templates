@@ -11,7 +11,7 @@ RUN apk add g++ make py3-pip
 COPY --chown=myuser:myuser package*.json ./
 
 # Use npm ci when package-lock.json exists, for reproducible installs. Fall back to npm install without a lockfile.
-# Install NPM packages, skip optional and development dependencies to
+# Install NPM packages, skip development dependencies to
 # keep the image small. Avoid logging too much and print the dependency
 # tree for debugging
 RUN npm --quiet set progress=false \
