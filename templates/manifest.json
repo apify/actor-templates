@@ -603,6 +603,25 @@
             "useCases": ["STARTER"]
         },
         {
+            "id": "ts-monorepo",
+            "name": "ts_monorepo",
+            "label": "TypeScript monorepo Actor",
+            "category": "typescript",
+            "technologies": ["nodejs"],
+            "description": "An Actor for a folder in an npm workspaces repository, so it can import shared code and build from the repository root.",
+            "messages": {
+                "postCreate": "Add the Actor's folder to \"workspaces\" in the repository root's package.json (a pattern like \"actors/*\" covers it), then run \"npm install\" in the repository root. README.md explains how to set \"dockerContextDir\" and deploy."
+            },
+            "archiveUrl": "https://github.com/apify/actor-templates/blob/master/dist/templates/ts-monorepo.zip?raw=true",
+            "defaultRunOptions": {
+                "build": "latest",
+                "memoryMbytes": 2048,
+                "timeoutSecs": 3600
+            },
+            "showcaseFiles": ["src/main.ts", "Dockerfile"],
+            "useCases": ["STARTER"]
+        },
+        {
             "id": "ts-standby",
             "name": "ts_standby",
             "label": "TypeScript API Actor",
