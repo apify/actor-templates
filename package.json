@@ -40,7 +40,7 @@
         "@types/jest": "^30.0.0",
         "apify": "^4.0.0",
         "apify-cli": "latest",
-        "crawlee": "^4.0.2",
+        "crawlee": "^4.0.1",
         "eslint": "^9.39.5",
         "eslint-config-prettier": "^10.2.0",
         "eslint-plugin-jest": "^28.14.0",

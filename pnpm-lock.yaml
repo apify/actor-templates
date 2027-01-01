@@ -201,7 +201,7 @@ importers:
         specifier: latest
         version: 1.15.0(@types/node@26.6.12)(bare-buffer@3.7.4)(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       crawlee:
-        specifier: ^4.0.2
+        specifier: ^4.0.1
         version: 4.0.2(@types/node@26.6.12)(playwright@1.65.1)(puppeteer@25.19.0)(supports-color@8.1.1)
       eslint:
         specifier: ^9.39.5
